@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise CBT Portal — Ahmad Budi Leksono (Paket D32)</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            gold: {
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            espresso: {
+              50: '#FDF8F3',
+              100: '#F7EDE2',
+              200: '#EAD8C3',
+              300: '#D4B694',
+              400: '#B08968',
+              500: '#8D6E63',
+              600: '#6D4C41',
+              700: '#5D4037',
+              800: '#4E342E',
+              900: '#3E2723',
+              950: '#2C1A12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Strict Anti-Select & Anti-Copy Protection */
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    input, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    /* Futuristic Golden & Espresso Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(62, 39, 35, 0.15);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #D97706, #5D4037);
+      border-radius: 9999px;
+    }
+
+    /* Futuristic Cyber-Grid Pattern (Gold & Espresso) */
+    .bg-cyber-grid {
+      background-size: 38px 38px;
+      background-image: 
+        linear-gradient(to right, rgba(217, 119, 6, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(78, 52, 46, 0.09) 1px, transparent 1px);
+    }
+
+    .glass-panel {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Dedicated Print Styling for Official Certificate */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #2C1A12 !important;
+        z-index: 99999;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-espresso-50 text-espresso-950 dark:bg-[#1B100B] dark:text-espresso-100 bg-cyber-grid min-h-screen flex flex-col transition-colors duration-300 overflow-x-hidden">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col gap-2 pointer-events-none max-w-sm w-full"></div>
+
+  <!-- ========================================================= -->
+  <!-- SECURITY LOCKOUT OVERLAY (ANTI-CHEAT & MANUAL LOCKOUT)    -->
+  <!-- ========================================================= -->
+  <div id="lockout-overlay" class="hidden fixed inset-0 z-[100] bg-[#140B08]/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="max-w-lg w-full rounded-3xl border-2 border-gold-500/70 bg-gradient-to-br from-espresso-950 via-[#24150E] to-amber-950/60 p-6 sm:p-8 shadow-2xl shadow-gold-500/20 text-center">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-red-500/20 border border-red-500/50 flex items-center justify-center text-gold-400 animate-pulse">
+        <i data-lucide="shield-alert" class="w-11 h-11"></i>
+      </div>
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-red-500/20 text-red-300 border border-red-500/40 mb-3" data-i18n="lockBadge">
+        SECURITY LOCKOUT PROTOCOL
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500 mb-2" data-i18n="lockTitle">
+        SESI UJIAN TERKUNCI OTOMATIS
+      </h2>
+      <p id="lockout-reason-text" class="text-sm sm:text-base text-espresso-200 mb-4 leading-relaxed">
+        Sistem mendeteksi perpindahan tab browser, aplikasi lain, atau penguncian layar perangkat.
+      </p>
+      <div class="rounded-2xl bg-black/40 border border-gold-500/30 p-3.5 mb-6 text-left text-xs text-espresso-200 space-y-1.5">
+        <div class="flex justify-between">
+          <span class="text-espresso-400" data-i18n="lockTimeLabel">Waktu Terkunci:</span>
+          <span id="lockout-timestamp" class="font-mono text-gold-400 font-semibold">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-espresso-400" data-i18n="lockStudentLabel">Peserta:</span>
+          <span id="lockout-student-info" class="font-semibold text-gold-300">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-espresso-400">System Architect:</span>
+          <span class="font-semibold text-gold-400">Ahmad Budi Leksono</span>
+        </div>
+      </div>
+
+      <!-- Supervisor / Admin Unlock Section -->
+      <div class="border-t border-espresso-800 pt-5">
+        <p class="text-xs text-espresso-300 mb-3" data-i18n="lockAdminHint">
+          Aplikasi dikunci permanen untuk peserta. Masukkan otorisasi pengawas (Admin) untuk membuka kunci atau mulai sesi baru:
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="password" id="unlock-password-input" placeholder="Password Pengawas..." class="flex-1 px-4 py-3 rounded-xl bg-espresso-950/90 border border-gold-500/40 text-white text-sm focus:outline-none focus:border-gold-400" />
+          <button onclick="attemptAdminUnlock()" class="px-5 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-espresso-950 shadow-lg transition cursor-pointer" data-i18n="btnUnlock">
+            Buka Kunci
+          </button>
+        </div>
+        <button onclick="resetToIdentityFromLock()" class="mt-3 w-full py-2.5 rounded-xl text-xs font-semibold text-gold-300 hover:text-gold-200 bg-gold-500/10 hover:bg-gold-500/20 border border-gold-500/30 transition cursor-pointer" data-i18n="btnNewSession">
+          Reset Total & Ganti Identitas Murid
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CONFIRMATION MODAL (SUBMIT EXAM)                          -->
+  <!-- ========================================================= -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-[80] bg-espresso-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-white dark:bg-espresso-950 border border-gold-500/40 p-6 shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-espresso-950 mb-4 shadow-lg">
+        <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-xl font-bold text-espresso-950 dark:text-white mb-2" data-i18n="confirmSubmitTitle">Konfirmasi Selesai Ujian</h3>
+      <p id="submit-summary-text" class="text-sm text-espresso-700 dark:text-espresso-300 mb-6">
+        Apakah Anda yakin ingin mengakhiri ujian sekarang?
+      </p>
+      <div class="flex gap-3">
+        <button onclick="closeSubmitModal()" class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm bg-espresso-200 dark:bg-espresso-800 text-espresso-900 dark:text-espresso-100 hover:opacity-90 transition cursor-pointer" data-i18n="btnCancel">
+          Kembali Mengerjakan
+        </button>
+        <button onclick="finishExam(false)" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-500 to-gold-600 text-espresso-950 shadow-lg hover:brightness-110 transition cursor-pointer" data-i18n="btnConfirmFinish">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOP ENTERPRISE NAVBAR                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-50 glass-panel bg-white/90 dark:bg-espresso-950/90 border-b border-espresso-300/60 dark:border-gold-500/25 shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Sidebar Toggle & Brand -->
+      <div class="flex items-center gap-3">
+        <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="hidden p-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-espresso-800 dark:text-gold-400 border border-gold-500/30 transition cursor-pointer" title="Toggle Dashboard">
+          <i data-lucide="panel-left" class="w-5 h-5"></i>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-espresso-800 p-[2px] shadow-md shadow-gold-500/20">
+            <div class="w-full h-full bg-espresso-50 dark:bg-espresso-950 rounded-[10px] flex items-center justify-center">
+              <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-600 to-espresso-800 dark:from-gold-300 dark:to-gold-500 text-base">ABL</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-espresso-950 dark:text-white">
+                AURUM<span class="text-gold-600 dark:text-gold-400">CBT</span> <span class="text-espresso-600 dark:text-espresso-300">ENTERPRISE</span>
+              </h1>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-500/15 text-gold-700 dark:text-gold-300 border border-gold-500/30">
+                PAKET D32
+              </span>
+            </div>
+            <p class="text-[11px] text-espresso-600 dark:text-espresso-300 font-medium">
+              Created by <span class="text-gold-700 dark:text-gold-400 font-bold">Ahmad Budi Leksono</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Real-Time Exam Countdown (Visible during Exam) -->
+      <div id="navbar-timer-box" class="hidden items-center gap-2.5 px-4 py-1.5 rounded-2xl bg-gradient-to-r from-espresso-950 to-espresso-900 border border-gold-400/60 shadow-inner">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping"></span>
+        <span class="text-xs uppercase tracking-wider text-espresso-200 hidden sm:inline" data-i18n="timeRemaining">Sisa Waktu:</span>
+        <span id="timer-display" class="font-mono font-extrabold text-base sm:text-lg text-gold-400 tracking-wider">80:00</span>
+      </div>
+
+      <!-- Right: Language Toggle, Theme Toggle, Quick Lock Out -->
+      <div class="flex items-center gap-2">
+        <!-- Bilingual Switcher (ID / EN) -->
+        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-espresso-200/70 dark:bg-espresso-900 hover:bg-gold-500/20 text-espresso-900 dark:text-gold-300 border border-espresso-400/40 dark:border-gold-500/30 transition cursor-pointer" title="Switch Language">
+          <i data-lucide="languages" class="w-4 h-4 text-gold-600 dark:text-gold-400"></i>
+          <span id="lang-badge">ID</span>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-gold-700 dark:text-gold-400 border border-gold-500/30 transition cursor-pointer" title="Toggle Light / Dark Mode">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <!-- Manual Lock Out Button (Visible after login) -->
+        <button id="top-lockout-btn" onclick="triggerManualLockout()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-400 border border-red-500/30 transition cursor-pointer">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span data-i18n="menuLockOut">Lock Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: SECURE HIDDEN LOGIN SCREEN                        -->
+  <!-- ========================================================= -->
+  <main id="view-login" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-md w-full rounded-3xl glass-panel bg-white/95 dark:bg-espresso-950/95 border border-espresso-300 dark:border-gold-500/35 shadow-2xl shadow-espresso-950/30 p-7 sm:p-9 relative overflow-hidden">
+      <!-- Decorative Top Accent Bar -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-espresso-700 via-gold-400 to-espresso-800"></div>
+
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-espresso-800 flex items-center justify-center text-espresso-950 shadow-lg shadow-gold-500/25">
+          <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-espresso-950 dark:text-white tracking-tight" data-i18n="loginTitle">
+          Otorisasi Akses CBT
+        </h2>
+        <p class="text-xs sm:text-sm text-espresso-600 dark:text-espresso-300 mt-1" data-i18n="loginSubtitle">
+          Masukkan kredensial tersembunyi untuk membuka portal asesmen digital
+        </p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5" autocomplete="off">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-2" data-i18n="usernameLabel">
+            Username (Hidden)
+          </label>
+          <div class="relative">
+            <input type="password" id="login-username" required autocomplete="off"
+              class="w-full px-4 py-3.5 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-gold-400 transition"
+              placeholder="••••••••" />
+            <button type="button" onclick="toggleInputMask('login-username')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-espresso-500 hover:text-gold-400 cursor-pointer" title="Toggle Visibility">
+              <i data-lucide="eye-off" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-2" data-i18n="passwordLabel">
+            Password (Hidden)
+          </label>
+          <div class="relative">
+            <input type="password" id="login-password" required autocomplete="off"
+              class="w-full px-4 py-3.5 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-gold-400 transition"
+              placeholder="•••••••••" />
+            <button type="button" onclick="toggleInputMask('login-password')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-espresso-500 hover:text-gold-400 cursor-pointer" title="Toggle Visibility">
+              <i data-lucide="eye-off" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300 text-xs font-semibold text-center" data-i18n="loginError">
+          Kredensial tidak valid. Silakan periksa kembali Username dan Password Anda.
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-extrabold text-sm uppercase tracking-wider bg-gradient-to-r from-gold-500 via-gold-400 to-gold-600 hover:brightness-105 text-espresso-950 shadow-lg shadow-gold-600/25 transition transform active:scale-[0.99] cursor-pointer" data-i18n="btnLogin">
+          Masuk ke Sistem
+        </button>
+      </form>
+
+      <div class="mt-7 pt-5 border-t border-espresso-200 dark:border-espresso-800 text-center">
+        <p class="text-[11px] text-espresso-600 dark:text-espresso-400">
+          AurumCBT Enterprise Engine &copy; 2026<br/>
+          <span class="font-bold text-espresso-900 dark:text-gold-400">Ahmad Budi Leksono</span>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: STUDENT IDENTITY & CONFIGURATION                  -->
+  <!-- ========================================================= -->
+  <section id="view-identity" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-2xl w-full rounded-3xl glass-panel bg-white/95 dark:bg-espresso-950/95 border border-espresso-300 dark:border-gold-500/35 shadow-2xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-400 via-espresso-700 to-gold-500"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-espresso-200 dark:border-espresso-800">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-700 dark:text-gold-300 border border-gold-500/30 mb-2" data-i18n="examSubjectBadge">
+            BAHASA INGGRIS SMP/MTs • PAKET D32 (50 SOAL)
+          </span>
+          <h2 class="text-2xl font-extrabold text-espresso-950 dark:text-white" data-i18n="identityTitle">
+            Registrasi Identitas Peserta
+          </h2>
+          <p class="text-xs sm:text-sm text-espresso-600 dark:text-espresso-300 mt-1" data-i18n="identitySubtitle">
+            Perubahan identitas murid akan otomatis mereset sesi dan mengacak urutan soal & opsi jawaban tanpa mengubah materi.
+          </p>
+        </div>
+      </div>
+
+      <form id="identity-form" onsubmit="startExamSession(event)" class="mt-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Nama Lengkap -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-1.5" data-i18n="fieldName">
+              Nama Lengkap Murid
+            </label>
+            <input type="text" id="student-name" oninput="onIdentityFieldChange()" required
+              class="w-full px-4 py-3 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+              placeholder="Contoh: Aisyah Humaira Azzahra" />
+          </div>
+
+          <!-- Kelas -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-1.5" data-i18n="fieldClass">
+              Kelas
+            </label>
+            <input type="text" id="student-class" oninput="onIdentityFieldChange()" required
+              class="w-full px-4 py-3 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+              placeholder="Contoh: IX-B / 9 Tahfidz" />
+          </div>
+
+          <!-- Nomor Presensi -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-1.5" data-i18n="fieldAttendance">
+              Nomor Presensi
+            </label>
+            <input type="text" id="student-attendance" oninput="onIdentityFieldChange()" required
+              class="w-full px-4 py-3 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+              placeholder="Contoh: 14" />
+          </div>
+
+          <!-- Asal Madrasah -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400 mb-1.5" data-i18n="fieldMadrasah">
+              Asal Madrasah / Sekolah
+            </label>
+            <input type="text" id="student-madrasah" oninput="onIdentityFieldChange()" required
+              class="w-full px-4 py-3 rounded-xl bg-espresso-100/80 dark:bg-[#1B100B] border border-espresso-300 dark:border-espresso-700 text-espresso-950 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+              placeholder="Contoh: MTs Negeri 1 Kota Malang" />
+          </div>
+        </div>
+
+        <!-- Security Rules Notice -->
+        <div class="rounded-2xl bg-gold-500/10 border border-gold-500/35 p-4 space-y-2 text-xs text-espresso-800 dark:text-gold-200/90">
+          <div class="font-bold text-gold-700 dark:text-gold-400 flex items-center gap-1.5" data-i18n="rulesHeader">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            <span>PROTOKOL INTEGRITAS UJIAN (STRICT MODE):</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1 text-[11px] sm:text-xs">
+            <li data-i18n="rule1">Durasi pengerjaan dibatasi tepat 80 Menit (berhenti otomatis saat waktu habis).</li>
+            <li data-i18n="rule2">Dilarang membuka tab browser baru, search engine, atau mengunci layar perangkat (otomatis Lock Out permanen).</li>
+            <li data-i18n="rule3">Fitur Copy, Paste, Klik Kanan, dan Seleksi Teks dikunci sepenuhnya.</li>
+            <li data-i18n="rule4">Sertifikat kelulusan resmi diterbitkan otomatis jika perolehan skor minimal 80.</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="w-full py-4 px-6 rounded-xl font-extrabold text-sm uppercase tracking-wider bg-gradient-to-r from-gold-500 via-gold-400 to-gold-600 hover:brightness-105 text-espresso-950 shadow-xl shadow-gold-600/20 transition cursor-pointer" data-i18n="btnStartExam">
+          Mulai Ujian Sekarang (80 Menit)
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: MAIN CBT EXAM WORKSPACE WITH SIDEBAR DASHBOARD    -->
+  <!-- ========================================================= -->
+  <div id="view-exam" class="hidden flex-1 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row relative">
+    
+    <!-- SIDEBAR DASHBOARD -->
+    <aside id="dashboard-sidebar" class="w-full lg:w-80 xl:w-96 shrink-0 glass-panel bg-white/95 dark:bg-espresso-950/95 border-b lg:border-b-0 lg:border-r border-espresso-300 dark:border-gold-500/25 p-4 sm:p-5 flex flex-col gap-4 transition-all duration-300">
+      
+      <!-- Creator & System Badge -->
+      <div class="rounded-2xl bg-gradient-to-r from-espresso-900 to-espresso-950 border border-gold-500/45 p-3.5 text-white shadow-md">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">SYSTEM ARCHITECT</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] bg-gold-500/20 text-gold-300 border border-gold-400/30 font-mono">STRICT-LOCK</span>
+        </div>
+        <p class="text-sm font-extrabold text-white mt-0.5">Ahmad Budi Leksono</p>
+      </div>
+
+      <!-- Student Identity Summary Card -->
+      <div class="rounded-2xl bg-espresso-100/90 dark:bg-[#23140E] border border-espresso-300/70 dark:border-gold-500/25 p-4 space-y-2">
+        <div class="flex items-center justify-between border-b border-espresso-300 dark:border-espresso-800 pb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400" data-i18n="sidebarStudentTitle">
+            Identitas Peserta
+          </span>
+          <button onclick="editIdentityWarning()" class="text-[11px] font-bold text-gold-700 dark:text-gold-400 hover:underline cursor-pointer" data-i18n="btnEditIdentity">
+            Ubah / Reset
+          </button>
+        </div>
+        <div class="text-xs space-y-1.5">
+          <div class="flex justify-between gap-2">
+            <span class="text-espresso-600 dark:text-espresso-400" data-i18n="lblName">Nama:</span>
+            <span id="disp-name" class="font-bold text-espresso-950 dark:text-white text-right truncate">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-espresso-600 dark:text-espresso-400" data-i18n="lblClass">Kelas:</span>
+            <span id="disp-class" class="font-semibold text-espresso-800 dark:text-gold-300">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-espresso-600 dark:text-espresso-400" data-i18n="lblPresensi">Presensi:</span>
+            <span id="disp-attendance" class="font-mono font-bold text-gold-700 dark:text-gold-400">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-espresso-600 dark:text-espresso-400" data-i18n="lblMadrasah">Madrasah:</span>
+            <span id="disp-madrasah" class="font-semibold text-espresso-900 dark:text-espresso-200 text-right truncate">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Statistics Summary -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-xl bg-espresso-800/10 dark:bg-espresso-900/80 border border-espresso-400/30 p-2">
+          <div id="stat-side-answered" class="font-mono text-sm font-extrabold text-espresso-900 dark:text-gold-400">0</div>
+          <div class="text-[10px] text-espresso-600 dark:text-espresso-300" data-i18n="legendAnswered">Dijawab</div>
+        </div>
+        <div class="rounded-xl bg-gold-500/15 border border-gold-500/30 p-2">
+          <div id="stat-side-flagged" class="font-mono text-sm font-extrabold text-gold-700 dark:text-gold-300">0</div>
+          <div class="text-[10px] text-espresso-600 dark:text-espresso-300" data-i18n="legendFlagged">Ragu</div>
+        </div>
+        <div class="rounded-xl bg-espresso-200/60 dark:bg-[#1B100B] border border-espresso-300/50 dark:border-espresso-800 p-2">
+          <div id="stat-side-empty" class="font-mono text-sm font-extrabold text-espresso-700 dark:text-espresso-400">50</div>
+          <div class="text-[10px] text-espresso-600 dark:text-espresso-300" data-i18n="legendEmpty">Kosong</div>
+        </div>
+      </div>
+
+      <!-- Question Navigation Grid (Menu Navigasi Soal 1-50) -->
+      <div class="rounded-2xl bg-espresso-100/90 dark:bg-[#23140E] border border-espresso-300/70 dark:border-gold-500/25 p-4 flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-espresso-800 dark:text-gold-400" data-i18n="navGridTitle">
+            Navigasi Soal (1 - 50)
+          </h3>
+          <span id="answered-counter" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-espresso-900 dark:text-gold-300">
+            0 / 50
+          </span>
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-3 gap-1.5 text-[10px] mb-3 text-espresso-700 dark:text-espresso-300">
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-sm bg-espresso-700 dark:bg-espresso-600 inline-block"></span>
+            <span data-i18n="legendAnswered">Dijawab</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-sm bg-gold-400 inline-block"></span>
+            <span data-i18n="legendFlagged">Ragu</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-sm bg-white dark:bg-[#1B100B] border border-espresso-400 inline-block"></span>
+            <span data-i18n="legendEmpty">Kosong</span>
+          </div>
+        </div>
+
+        <!-- 50 Question Buttons Container -->
+        <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-64 lg:max-h-none overflow-y-auto pr-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Sidebar Actions: Submit & Lock Out -->
+      <div class="space-y-2 pt-1">
+        <button onclick="openSubmitModal()" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider bg-gradient-to-r from-gold-500 to-gold-600 hover:brightness-105 text-espresso-950 shadow-lg transition cursor-pointer" data-i18n="btnFinishExam">
+          Selesai & Kumpulkan Ujian
+        </button>
+        <button onclick="triggerManualLockout()" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-400 border border-red-500/30 transition cursor-pointer flex items-center justify-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span data-i18n="btnSidebarLockOut">Lock Out Aplikasi</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN QUESTION AREA -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-6">
+      <!-- Top Question Header & Content -->
+      <div class="rounded-3xl glass-panel bg-white/95 dark:bg-espresso-950/90 border border-espresso-300 dark:border-gold-500/25 p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-espresso-200 dark:border-espresso-800">
+          <div class="flex items-center gap-3">
+            <span id="current-q-badge" class="px-4 py-1.5 rounded-xl font-mono font-extrabold text-sm bg-gradient-to-r from-gold-500 to-gold-600 text-espresso-950 shadow">
+              SOAL NO. 1
+            </span>
+            <span class="text-xs font-semibold text-espresso-600 dark:text-gold-300/80">
+              Bahasa Inggris SMP/MTs • Paket D32
+            </span>
+          </div>
+
+          <!-- Flag / Ragu-ragu Toggle -->
+          <button id="flag-btn" onclick="toggleFlagCurrent()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-gold-500/40 bg-gold-500/10 text-gold-800 dark:text-gold-300 hover:bg-gold-500/20 transition cursor-pointer">
+            <i data-lucide="flag" class="w-4 h-4"></i>
+            <span id="flag-btn-text" data-i18n="btnFlag">Tandai Ragu-Ragu</span>
+          </button>
+        </div>
+
+        <!-- Split or Stacked Layout for Reading Passage + Question -->
+        <div id="question-layout-wrapper" class="grid grid-cols-1 gap-6">
+          <!-- Reading Passage Box (if applicable) -->
+          <div id="passage-container" class="hidden rounded-2xl bg-espresso-100/80 dark:bg-[#1B100B] border-l-4 border-gold-500 p-4 sm:p-5 text-sm sm:text-[15px] leading-relaxed text-espresso-900 dark:text-espresso-100 shadow-inner max-h-80 overflow-y-auto">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gold-700 dark:text-gold-400 mb-2 flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span data-i18n="readingTextLabel">Teks Bacaan / Stimulus:</span>
+            </div>
+            <div id="passage-content" class="space-y-2.5 whitespace-pre-line"></div>
+          </div>
+
+          <div>
+            <!-- Question Stem -->
+            <div id="question-stem" class="text-base sm:text-lg font-bold text-espresso-950 dark:text-white mb-6 leading-relaxed">
+              Loading question...
+            </div>
+
+            <!-- Options List (A, B, C, D) -->
+            <div id="options-container" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex items-center justify-between gap-3">
+        <button id="prev-btn" onclick="navigateQuestion(-1)" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm bg-white dark:bg-espresso-900 border border-espresso-300 dark:border-espresso-700 text-espresso-900 dark:text-espresso-100 hover:border-gold-400 disabled:opacity-40 transition cursor-pointer shadow">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span data-i18n="btnPrev">Soal Sebelumnya</span>
+        </button>
+
+        <button id="next-btn" onclick="navigateQuestion(1)" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-gold-500 to-gold-600 text-espresso-950 hover:brightness-105 transition cursor-pointer shadow-lg">
+          <span data-i18n="btnNext">Soal Berikutnya</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 4: EXAM RESULT & CERTIFICATE OF ACHIEVEMENT          -->
+  <!-- ========================================================= -->
+  <section id="view-result" class="hidden flex-1 max-w-5xl w-full mx-auto p-4 sm:p-8 space-y-8">
+    
+    <!-- Score Summary Card -->
+    <div class="rounded-3xl glass-panel bg-white/95 dark:bg-espresso-950/95 border border-espresso-300 dark:border-gold-500/35 p-6 sm:p-8 shadow-2xl no-print">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span id="result-status-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2">
+            HASIL EVALUASI
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950 dark:text-white" data-i18n="resultHeading">
+            Laporan Hasil Ujian Akhir
+          </h2>
+          <p id="result-student-summary" class="text-sm text-espresso-600 dark:text-espresso-300 mt-1">
+            -
+          </p>
+        </div>
+
+        <!-- Big Score Circle -->
+        <div class="flex items-center gap-5">
+          <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-gold-400 via-gold-500 to-espresso-800 p-1 shadow-xl">
+            <div class="w-full h-full rounded-[20px] bg-espresso-50 dark:bg-espresso-950 flex flex-col items-center justify-center">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-espresso-500 dark:text-espresso-400">SKOR</span>
+              <span id="final-score-value" class="font-mono text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gold-600 to-espresso-800 dark:from-gold-300 dark:to-gold-500">
+                0
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-espresso-200 dark:border-espresso-800">
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+          <div class="text-xs text-espresso-600 dark:text-espresso-400" data-i18n="statCorrect">Jawaban Benar</div>
+          <div id="stat-correct" class="font-mono text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-center">
+          <div class="text-xs text-espresso-600 dark:text-espresso-400" data-i18n="statWrong">Jawaban Salah</div>
+          <div id="stat-wrong" class="font-mono text-2xl font-extrabold text-red-700 dark:text-red-400 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-gold-500/15 border border-gold-500/35 text-center">
+          <div class="text-xs text-espresso-600 dark:text-espresso-400" data-i18n="statEmpty">Tidak Dijawab</div>
+          <div id="stat-empty" class="font-mono text-2xl font-extrabold text-gold-700 dark:text-gold-400 mt-1">0</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-espresso-500/10 border border-espresso-500/30 text-center">
+          <div class="text-xs text-espresso-600 dark:text-espresso-400" data-i18n="statPassing">Syarat Sertifikat</div>
+          <div class="font-mono text-2xl font-extrabold text-espresso-900 dark:text-white mt-1">≥ 80</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3 mt-6">
+        <button onclick="resetForNewStudent()" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-espresso-200 dark:bg-espresso-800 text-espresso-900 dark:text-white hover:opacity-90 transition cursor-pointer" data-i18n="btnRetakeNew">
+          Sesi Baru / Ganti Murid
+        </button>
+        <button id="print-cert-btn" onclick="window.print()" class="hidden items-center gap-2 px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-gold-500 to-gold-600 text-espresso-950 shadow-lg hover:brightness-105 transition cursor-pointer">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span data-i18n="btnPrintCert">Cetak / Simpan Sertifikat (PDF)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BELOW PASSING SCORE NOTICE (< 80) -->
+    <div id="not-eligible-box" class="hidden rounded-3xl bg-gold-500/10 border-2 border-gold-500/40 p-6 sm:p-8 text-center no-print">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gold-500/20 flex items-center justify-center text-gold-600 dark:text-gold-400">
+        <i data-lucide="info" class="w-9 h-9"></i>
+      </div>
+      <h3 class="text-xl font-extrabold text-gold-700 dark:text-gold-400 mb-2" data-i18n="notEligibleTitle">
+        Sertifikat Belum Dapat Diterbitkan
+      </h3>
+      <p class="text-sm text-espresso-700 dark:text-espresso-300 max-w-xl mx-auto" data-i18n="notEligibleDesc">
+        Syarat minimal perolehan skor untuk mendapatkan Sertifikat Kelulusan Resmi adalah 80. Silakan lakukan evaluasi dan coba kembali pada sesi berikutnya.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- OFFICIAL CERTIFICATE OF ACHIEVEMENT (SCORE >= 80)         -->
+    <!-- ========================================================= -->
+    <div id="certificate-printable" class="hidden rounded-3xl bg-white text-espresso-950 p-4 sm:p-8 shadow-2xl border-4 border-gold-500 relative overflow-hidden">
+      <!-- Ornate Inner Border (Luxury Gold & Espresso) -->
+      <div class="border-2 border-espresso-800 rounded-2xl p-6 sm:p-10 relative bg-gradient-to-br from-espresso-50 via-white to-amber-50/70">
+        
+        <!-- Corner Ornaments -->
+        <div class="w-16 h-16 border-t-4 border-l-4 border-gold-500 absolute top-3 left-3 rounded-tl-xl"></div>
+        <div class="w-16 h-16 border-t-4 border-r-4 border-gold-500 absolute top-3 right-3 rounded-tr-xl"></div>
+        <div class="w-16 h-16 border-b-4 border-l-4 border-gold-500 absolute bottom-3 left-3 rounded-bl-xl"></div>
+        <div class="w-16 h-16 border-b-4 border-r-4 border-gold-500 absolute bottom-3 right-3 rounded-br-xl"></div>
+
+        <!-- Certificate Header -->
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-espresso-950 text-gold-400 text-xs font-bold uppercase tracking-widest">
+            <span>AURUM CBT ENTERPRISE • OFFICIAL CREDENTIAL</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso-950 tracking-wide pt-2" data-i18n="certMainTitle">
+            SERTIFIKAT KELULUSAN
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-gold-700" data-i18n="certSubTitle">
+            CERTIFICATE OF ACADEMIC ACHIEVEMENT
+          </p>
+        </div>
+
+        <!-- Certificate Body -->
+        <div class="my-8 text-center space-y-4">
+          <p class="text-sm text-espresso-700 italic" data-i18n="certGivenTo">
+            Dengan bangga diberikan kepada / Proudly presented to:
+          </p>
+          <div id="cert-student-name" class="font-serif text-2xl sm:text-4xl font-bold text-espresso-950 border-b-2 border-gold-500 inline-block px-8 pb-2">
+            NAMA PESERTA
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-espresso-800 pt-2">
+            <div><span class="text-gold-700 font-bold">Kelas / Class:</span> <span id="cert-student-class">-</span></div>
+            <div><span class="text-gold-700 font-bold">No. Presensi:</span> <span id="cert-student-attendance">-</span></div>
+            <div><span class="text-gold-700 font-bold">Asal Madrasah:</span> <span id="cert-student-madrasah">-</span></div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-espresso-700 max-w-2xl mx-auto leading-relaxed pt-2" data-i18n="certBodyDesc">
+            Telah berhasil menyelesaikan Evaluasi Berbasis Komputer (CBT) Mata Pelajaran Bahasa Inggris SMP/MTs (Paket Soal D32) dengan memenuhi standar kelulusan kompetensi akademik.
+          </p>
+
+          <!-- Score & Predicate Pill -->
+          <div class="inline-flex items-center gap-4 px-6 py-3 rounded-2xl bg-espresso-950 text-white shadow-md mt-2 border border-gold-500/50">
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider text-gold-300">FINAL SCORE</div>
+              <div id="cert-score" class="font-mono text-2xl font-extrabold text-gold-400">90 / 100</div>
+            </div>
+            <div class="h-8 w-[1px] bg-espresso-700"></div>
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider text-gold-300">PREDICATE</div>
+              <div id="cert-predicate" class="text-sm font-bold text-white">SANGAT MEMUASKAN</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Signature & Verification -->
+        <div class="mt-8 pt-6 border-t border-espresso-300 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <div class="text-xs text-espresso-700 space-y-1">
+            <div><span class="font-bold text-espresso-950">Certificate ID:</span> <span id="cert-id" class="font-mono">ABL-D32-2026-8891</span></div>
+            <div><span class="font-bold text-espresso-950">Issued Date:</span> <span id="cert-date">-</span></div>
+            <div class="text-[11px] text-gold-700 font-semibold">Verified by AurumCBT Security Engine</div>
+          </div>
+
+          <!-- Official Gold Seal -->
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold-300 via-gold-500 to-gold-700 p-1 shadow-lg flex items-center justify-center">
+            <div class="w-full h-full rounded-full border-2 border-dashed border-espresso-950 flex flex-col items-center justify-center text-espresso-950 text-center">
+              <span class="text-[9px] font-extrabold uppercase">PASSED</span>
+              <span class="font-mono text-xs font-black">≥ 80</span>
+              <span class="text-[8px] font-bold">VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Creator Signature -->
+          <div class="text-center">
+            <div class="text-xs text-espresso-600 mb-6" data-i18n="certDirector">Pengembang & Evaluator Sistem,</div>
+            <div class="font-serif italic text-lg font-bold text-espresso-950 border-b border-espresso-800 px-4">
+              Ahmad Budi Leksono
+            </div>
+            <div class="text-[11px] font-bold text-gold-700 mt-1">Lead System Architect</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- GLOBAL FOOTER (CREATOR IDENTITY)                          -->
+  <!-- ========================================================= -->
+  <footer class="py-3.5 px-4 text-center text-xs border-t border-espresso-300/60 dark:border-gold-500/20 bg-white/70 dark:bg-espresso-950/80 text-espresso-700 dark:text-espresso-300 no-print">
+    <span>AurumCBT Enterprise Assessment System &bull; Developed by </span>
+    <strong class="text-gold-700 dark:text-gold-400">Ahmad Budi Leksono</strong>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & COMPLETE 50-QUESTION DATASET (D32)    -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 1. BILINGUAL DICTIONARY (BAHASA INDONESIA & ENGLISH)
+     */
+    const I18N = {
+      id: {
+        lockBadge: "PROTOKOL KEAMANAN AKTIF",
+        lockTitle: "SESI UJIAN TERKUNCI OTOMATIS",
+        lockTimeLabel: "Waktu Terkunci:",
+        lockStudentLabel: "Peserta:",
+        lockAdminHint: "Aplikasi dikunci permanen untuk peserta. Masukkan otorisasi pengawas (Admin) untuk membuka kunci atau mulai sesi baru:",
+        btnUnlock: "Buka Kunci",
+        btnNewSession: "Reset Total & Ganti Identitas Murid",
+        confirmSubmitTitle: "Konfirmasi Selesai Ujian",
+        btnCancel: "Kembali Mengerjakan",
+        btnConfirmFinish: "Ya, Kumpulkan",
+        timeRemaining: "Sisa Waktu:",
+        menuLockOut: "Lock Out",
+        loginTitle: "Otorisasi Akses CBT",
+        loginSubtitle: "Masukkan kredensial tersembunyi untuk membuka portal asesmen digital",
+        usernameLabel: "Username (Hidden)",
+        passwordLabel: "Password (Hidden)",
+        loginError: "Kredensial tidak valid. Silakan periksa kembali Username dan Password Anda.",
+        btnLogin: "Masuk ke Sistem",
+        examSubjectBadge: "BAHASA INGGRIS SMP/MTs • PAKET D32 (50 SOAL)",
+        identityTitle: "Registrasi Identitas Peserta",
+        identitySubtitle: "Perubahan identitas murid akan otomatis mereset sesi dan mengacak urutan soal & opsi jawaban tanpa mengubah materi.",
+        fieldName: "Nama Lengkap Murid",
+        fieldClass: "Kelas",
+        fieldAttendance: "Nomor Presensi",
+        fieldMadrasah: "Asal Madrasah / Sekolah",
+        rulesHeader: "PROTOKOL INTEGRITAS UJIAN (STRICT MODE):",
+        rule1: "Durasi pengerjaan dibatasi tepat 80 Menit (berhenti otomatis saat waktu habis).",
+        rule2: "Dilarang membuka tab browser baru, search engine, atau mengunci layar perangkat (otomatis Lock Out permanen).",
+        rule3: "Fitur Copy, Paste, Klik Kanan, dan Seleksi Teks dikunci sepenuhnya.",
+        rule4: "Sertifikat kelulusan resmi diterbitkan otomatis jika perolehan skor minimal 80.",
+        btnStartExam: "Mulai Ujian Sekarang (80 Menit)",
+        sidebarStudentTitle: "Identitas Peserta",
+        btnEditIdentity: "Ubah / Reset",
+        lblName: "Nama:",
+        lblClass: "Kelas:",
+        lblPresensi: "Presensi:",
+        lblMadrasah: "Madrasah:",
+        navGridTitle: "Navigasi Soal (1 - 50)",
+        legendAnswered: "Dijawab",
+        legendFlagged: "Ragu",
+        legendEmpty: "Kosong",
+        btnFinishExam: "Selesai & Kumpulkan Ujian",
+        btnSidebarLockOut: "Lock Out Aplikasi",
+        btnFlag: "Tandai Ragu-Ragu",
+        btnFlaggedActive: "Ditandai Ragu-Ragu",
+        readingTextLabel: "Teks Bacaan / Stimulus:",
+        btnPrev: "Soal Sebelumnya",
+        btnNext: "Soal Berikutnya",
+        resultHeading: "Laporan Hasil Ujian Akhir",
+        statCorrect: "Jawaban Benar",
+        statWrong: "Jawaban Salah",
+        statEmpty: "Tidak Dijawab",
+        statPassing: "Syarat Sertifikat",
+        btnRetakeNew: "Sesi Baru / Ganti Murid",
+        btnPrintCert: "Cetak / Simpan Sertifikat (PDF)",
+        notEligibleTitle: "Sertifikat Belum Dapat Diterbitkan",
+        notEligibleDesc: "Syarat minimal perolehan skor untuk mendapatkan Sertifikat Kelulusan Resmi adalah 80. Silakan lakukan evaluasi dan coba kembali pada sesi berikutnya.",
+        certMainTitle: "SERTIFIKAT KELULUSAN",
+        certSubTitle: "CERTIFICATE OF ACADEMIC ACHIEVEMENT",
+        certGivenTo: "Dengan bangga diberikan kepada:",
+        certBodyDesc: "Telah berhasil menyelesaikan Evaluasi Berbasis Komputer (CBT) Mata Pelajaran Bahasa Inggris SMP/MTs (Paket Soal D32) dengan memenuhi standar kelulusan kompetensi akademik.",
+        certDirector: "Pengembang & Evaluator Sistem,"
+      },
+      en: {
+        lockBadge: "SECURITY LOCKOUT PROTOCOL",
+        lockTitle: "EXAM SESSION AUTOMATICALLY LOCKED",
+        lockTimeLabel: "Locked Timestamp:",
+        lockStudentLabel: "Candidate:",
+        lockAdminHint: "Session is permanently locked for candidate. Enter supervisor (Admin) authorization to unlock or start a new student session:",
+        btnUnlock: "Unlock Session",
+        btnNewSession: "Full Reset & Change Student Identity",
+        confirmSubmitTitle: "Confirm Exam Submission",
+        btnCancel: "Continue Working",
+        btnConfirmFinish: "Yes, Submit Exam",
+        timeRemaining: "Time Left:",
+        menuLockOut: "Lock Out",
+        loginTitle: "CBT Access Authorization",
+        loginSubtitle: "Enter hidden credentials to unlock the digital assessment portal",
+        usernameLabel: "Username (Hidden)",
+        passwordLabel: "Password (Hidden)",
+        loginError: "Invalid credentials. Please verify your Username and Password.",
+        btnLogin: "Sign In to System",
+        examSubjectBadge: "ENGLISH SMP/MTs • PACKAGE D32 (50 QUESTIONS)",
+        identityTitle: "Student Identity Registration",
+        identitySubtitle: "Changing student identity automatically resets progress and randomizes question & option order without altering content.",
+        fieldName: "Student Full Name",
+        fieldClass: "Class",
+        fieldAttendance: "Attendance Number",
+        fieldMadrasah: "Madrasah / School Origin",
+        rulesHeader: "EXAM INTEGRITY PROTOCOL (STRICT MODE):",
+        rule1: "Exam duration is strictly limited to 80 Minutes (auto-stops when time expires).",
+        rule2: "Opening new browser tabs, search engines, or locking device screen triggers immediate permanent Lock Out.",
+        rule3: "Copy, Paste, Right-Click, and Text Selection are strictly disabled.",
+        rule4: "Official Certificate of Achievement is issued automatically for scores of 80 or above.",
+        btnStartExam: "Start Exam Now (80 Minutes)",
+        sidebarStudentTitle: "Student Identity",
+        btnEditIdentity: "Edit / Reset",
+        lblName: "Name:",
+        lblClass: "Class:",
+        lblPresensi: "Attendance:",
+        lblMadrasah: "Madrasah:",
+        navGridTitle: "Question Navigator (1 - 50)",
+        legendAnswered: "Answered",
+        legendFlagged: "Flagged",
+        legendEmpty: "Unanswered",
+        btnFinishExam: "Finish & Submit Exam",
+        btnSidebarLockOut: "Lock Out Application",
+        btnFlag: "Flag for Review",
+        btnFlaggedActive: "Flagged for Review",
+        readingTextLabel: "Reading Passage / Stimulus:",
+        btnPrev: "Previous Question",
+        btnNext: "Next Question",
+        resultHeading: "Final Examination Report",
+        statCorrect: "Correct Answers",
+        statWrong: "Incorrect Answers",
+        statEmpty: "Unanswered",
+        statPassing: "Passing Minimum",
+        btnRetakeNew: "New Session / Switch Student",
+        btnPrintCert: "Print / Save Certificate (PDF)",
+        notEligibleTitle: "Certificate Not Eligible",
+        notEligibleDesc: "The minimum required score to earn an Official Certificate of Achievement is 80. Please review and try again in a new session.",
+        certMainTitle: "CERTIFICATE OF ACHIEVEMENT",
+        certSubTitle: "OFFICIAL ACADEMIC CREDENTIAL",
+        certGivenTo: "Proudly presented to:",
+        certBodyDesc: "Has successfully completed the Computer-Based Test (CBT) in English for Junior High School / MTs (Package D32) meeting all academic excellence standards.",
+        certDirector: "System Architect & Evaluator,"
+      }
+    };
+
+    /**
+     * 2. COMPLETE AUTHENTIC QUESTION BANK (50 QUESTIONS FROM PDF PAKET D32)
+     * Answer Key Mapping:
+     * 1.D, 2.B, 3.B, 4.A, 5.D, 6.B, 7.B, 8.C, 9.D, 10.B,
+     * 11.C, 12.B, 13.C, 14.D, 15.B, 16.A, 17.A, 18.C, 19.C, 20.A,
+     * 21.A, 22.C, 23.C, 24.D, 25.B, 26.D, 27.C, 28.B, 29.C, 30.A,
+     * 31.C, 32.C, 33.B, 34.C, 35.D, 36.C, 37.A, 38.B, 39.C, 40.A,
+     * 41.A, 42.D, 43.D, 44.C, 45.B, 46.B, 47.A, 48.D, 49.C, 50.B.
+     */
+    const PASSAGES_D32 = {
+      p1_2: `Dear Tara,\n\nRemember, we've had an appointment to go to a swimming pool after school. I'll be waiting for you at home. After having lunch and taking a nap, prepare yourself to go.\nDon't forget to bring your swimsuit. We will go there by bicycle.`,
+      p3_4: `Dear Fachri,\n\nWhen your name is called as the best student please step forward for high five!\nYou are the best. Congratulations!\n\nUncle Farhan`,
+      p5_6: `Please come and celebrate with us at a\nSurprise Graduation Party\nin honour of our Son's hard work and effort!\nMathew has gained a BA\n(Hons Graphic Design from Glasgow School of Art)\n\nJoin us on Saturday March 25, 2012 at 7.30 pm\nThe Castle Rooms, Uddingston.\nSee you there!\nTony and Louise Gates\n\nPlease R.S.V.P. by Monday March 13th, Proud Mum - Louise Gates,\nOrchardlton Cottage, Main Street, Rothesay, Isle of Bute.`,
+      p7: `DUE TO MANY SHARP CORALS,\nTHE VISITORS ARE PROHIBITED TO SWIM ALONG THIS AREA`,
+      p8_10: `To: All Department Managers\n\nAnnouncement\n\nThere will be a meeting this afternoon, February 7th, 2012 at 01.00 pm in the meeting room. The meeting will discuss the customers' complaints. Since the topic is very important, presence is a must.\nPlease come on time and don't forget to bring documents needed.\n\nThank you\nDirector`,
+      p11_12: `COLD BREAKER\nLIKE YOU NEVER FEEL ANY COLD\n\nFast relief for:\n• Congestion\n• Runny nose\n• Coughs\n• Headache\n• Fever\n\n100 tablets | USP 200 mg\nAVAILABLE IN EVERY STORE IN INDONESIA`,
+      p13_15: `Dear Jean,\n\nI would like to share my travelling experience. Last holiday, I went to India. If you like walking, Shimla is a great destination. It's located in Himachal. I went there with my family.\n\nThe most spectacular and beautiful landscape can be found there. Himachal is a travelers' paradise - lofty snow peaks, deep gorges, lush green valleys, fast flowing rivers, enchanting mountain lakes, flower-bedded meadows, and beautiful temples. Himachal is especially famous for snow. It is also a land of gods, goddesses, and saints.\n\nWe reached the hotel in the morning. We took some rest for a while and then headed for our destination. We visited many places. I can't tell you the detail one by one but I attached many photos.\n\nIf you want to visit Himachal, please tell me. I will be happy to be your guide. Free. Just send the ticket to me.\n\nRachel`,
+      p16_18: `How to stop Nose Bleeding\n\n1. First, loosen the clothing around your neck.\n2. Put a cotton pad in the bleeding nostril.\n3. Then sit down with your head leaning forward.\n4. Squeeze your nose until it stops bleeding.\n5. If your nose continues to bleed, call a doctor.`,
+      p19_21: `I live in a village called Amed in Bali, about a two-hour drive from Kuta. It is a beach village and one of the best places for scuba diving in Bali. To reach my village, you will need a lot of energy because it is an exhausting trip. The road is curved and there are many ups and downs too. But as soon as you arrive in Amed, your efforts will be paid by the beauty of my village.\n\nUnlike other places in Bali, Amed is a calm and peaceful place. The bay, some sandy, others rocky appears to be lined with traditional fishing boats called jukung. From the top of the hill, people can enjoy the beautiful scenery. There are no factories or industries in Amed, so the water and the soil in my village are still clean and unpolluted. This is needed to produce salt by the people in the village.`,
+      p22_24: `The National Monument (or Monumen Nasional) is a 132 metres tower in the centre of Merdeka Square, Central Jakarta. It symbolizes the fight for Indonesia's independence. The monument consists of a 117.7 m obelisk on a 45 m square platform at a height of 17 m.\n\nThe towering monument symbolizes the philosophy of Lingga and Yoni. Lingga resembles a rice pestle (alu) and Yoni resembles a mortar rice (lesung), two important items in Indonesian Agricultural tradition.\n\nThe construction began in 1961 under the direction of President Sukarno and the monument was opened to the public in 1975. It is topped by a flame covered with gold foil. The monument and museum is open daily from 8.00 - 15.00 everyday throughout the week, except for the last Monday of the month the monument is closed.`,
+      p25_27: `I am used to travelling by air but only on one occasion I felt frightened. After taking off, we flew low over the city. It slowly went high to the sky.\n\nBut suddenly it turned round and flew back to the airport. An air-hostess told us to keep calm and to get off the plane quietly as soon as it landed. After we landed, the police searched the plane carefully. Everybody on board was worried and we grew curious about what was happening.\n\nLater we learnt that there was a very important person on board. Earlier somebody told the police that there was a bomb on the plane. Fortunately, they didn't find a bomb and five hours later we were able to take off again.`,
+      p28_30: `Last summer, when mum and dad weren't feeling well, Tom was taking his dog, Paddy, for a walk. Suddenly there was a rabbit running across the path they were taking. Paddy barked very loud and the scared rabbit ran into the bushes. Although Tom was trying hard to grip the collar, Paddy was running after the rabbit. That was the last time he saw Paddy.\n\nHe tried to look for him for days. Finally, five weeks later, when Tom was out for a coffee at Motorway Cafe, his parents called. They were having lunch when they heard a dog bark outside the house. They hurriedly went out and there was Paddy wagging his tail.`,
+      p31_34: `Once a farmer owned a donkey and a lapdog. The donkey worked hard all day, hauling heavy loads. The lapdog stayed with his master all day, and lived in the house with him. He did not work, but was allowed to sit on the master's lap. The donkey grew jealous of the lapdog.\n\nPerhaps if I behave like the dog, like wag my tail and jump on the master, the master will start loving me as much as he does the dog. So the donkey decided to wait for his chance.\n\nOne day, when he was left unattended, the donkey broke his halter and ran into the farmhouse kitchen. There the farmer sat at table. The donkey rushed up to him and began wagging his tail vigorously, and knocked off all the china from the table. He then started jumping around and frolicking like a little dog, and finally plonked himself down on the farmer's lap. The shocked farmer yelled for help. The farmhands came running in and dragged the donkey off to his stable, and gave him a beating he did not forget for the rest of his life.`,
+      p35_38: `Two frogs had lived in a village all their lives. They thought they would like to go and see the big city that was about ten miles away. They talked about it for a long time and at last they set off to the city.\n\nIt was a hot day, and they soon began to feel tired. They had only gone a little way when one said to the other, "We must be nearly there, can you see the city?"\n"No," said the other frog, "but if I climb on your back I might be able to see it."\nSo he climbed up on the back of the other frog to see the city.\n\nNow when the frog put up his head, his eyes could only see what was behind, and not what was in the front. So he saw the village they had just left.\n"Can you see the city?" asked the frog who was below.\n"Yes," answered the frog who had climbed up. "I can see it. It looks just like our village."\n\nThen the frogs thought that it was not worthwhile going any further. They went back and told the frogs in the village that they had seen the city, and it was just like theirs.`,
+      p39_42: `Jellyfish are not really fish. They are invertebrate animals. This means that unlike fish or people, they have no backbones. In fact, they have no bones at all.\n\nJellyfish have stomachs and mouths, but no heads. They have nervous systems for sensing the world around them, but no brains. They are made almost entirely of water, which is why you can look through them.\n\nSome jellyfish can glow in darkness by making their own light. The light is made by a chemical reaction inside the jellyfish. Scientists believe jellyfish glow for several reasons. For example, they may glow to scare away predators or to attract animals they like to eat.\n\nMost jellyfish live in salt water, apart from a few types that live in fresh water. Jellyfish are found in oceans and seas all over the world. They live in warm, tropical seas and in icy waters near the North and South poles.`,
+      p43_45: `Complete the following paragraph with the correct word.\n\nI recently visited the Cuban Islands ... (43) a two week break with my partner. I never ... (44) South America prior to this visit and was extremely excited at experiencing this new culture. Needless to say, I was not disappointed. I had heard that the Cuban ... (45) are traditionally extremely polite to strangers as a sign of respect, but never did I expect the treatment that I received.`,
+      p46_48: `For questions 46 to 48 choose the correct words to complete the text.\n\nYogyakarta is an artwork buyer's paradise because a lot of well-known artists originated from this place. These ... (46) artists have influenced local artisans in silver, leather, batik and other branches of craft.\nEven wood, rattan and bamboo, can be ... (47) into very attractive craft items. Not only for home, but also used in international hotels. One can find these items ... (48) in several stores along Malioboro street, the main street of Yogyakarta.`
+    };
+
+    const RAW_QUESTIONS_D32 = [
+      { id: 1, passage: PASSAGES_D32.p1_2, q: "What should they do before going to swimming pool?", opts: ["Make an appointment and prepare everything.", "Have lunch and bring a swimsuit.", "Take a nap and ride a bicycle.", "Have lunch and take a nap."], ans: 3 },
+      { id: 2, passage: PASSAGES_D32.p1_2, q: "When will they go to the swimming pool?", opts: ["In the morning.", "In the afternoon.", "In the evening.", "At night."], ans: 1 },
+      { id: 3, passage: PASSAGES_D32.p3_4, q: "From the text we know that Fachri ....", opts: ["gets a medal for the best student", "is the best student at school", "graduates from high school", "got five for his test"], ans: 1 },
+      { id: 4, passage: PASSAGES_D32.p3_4, q: "\"... please step forward ...\"\nThe underlined phrase 'step forward' means ....", opts: ["come to the front", "move back", "one step to the left", "stand in line"], ans: 0 },
+      { id: 5, passage: PASSAGES_D32.p5_6, q: "Where is the party?", opts: ["Mathew Orchardlton Cottage", "Glasgow School of Art", "Uddingston", "The Castle Rooms"], ans: 3 },
+      { id: 6, passage: PASSAGES_D32.p5_6, q: "From the text we can say that ....", opts: ["the party will be held in Orchardlton Cottage", "Tony and Louise Gates are Mathew's parents", "Mathew must work hard to pass the examination", "you should confirm to Mathew before coming to the party"], ans: 1 },
+      { id: 7, passage: PASSAGES_D32.p7, q: "Where do we usually find the text?", opts: ["At the lake", "At the beach", "At the river bank", "At the swimming pool."], ans: 1 },
+      { id: 8, passage: PASSAGES_D32.p8_10, q: "Why do all of the managers have to come to the meeting?", opts: ["The meeting will focus on the customers' document.", "All of the managers must bring their own documents.", "The topic of the meeting is very important.", "The meeting will be conducted by customers."], ans: 2 },
+      { id: 9, passage: PASSAGES_D32.p8_10, q: "\"The meeting will discuss the customer's complaints.\"\nThe underlined word 'complaints' means ....", opts: ["disturbances", "disapprovals", "disagreements", "dissatisfaction"], ans: 3 },
+      { id: 10, passage: PASSAGES_D32.p8_10, q: "The text tells us about the meeting of ....", opts: ["the customers and the director", "all department managers and the director", "the managers and the customers", "the manager and the director"], ans: 1 },
+      { id: 11, passage: PASSAGES_D32.p11_12, q: "Which of the following sickness cannot be relieved by this medicine?", opts: ["Headache.", "Coughs.", "Cancer.", "Fever."], ans: 2 },
+      { id: 12, passage: PASSAGES_D32.p11_12, q: "What's the writer's purpose to write the text above?", opts: ["To inform the process of making Cold Breaker.", "To persuade people to use the product.", "To explain the ingredients of the product.", "To describe the illnesses that can be cured."], ans: 1 },
+      { id: 13, passage: PASSAGES_D32.p13_15, q: "How are the meadows in Himachal?", opts: ["Lofty", "Beautiful", "Flowering", "Enchanting"], ans: 2 },
+      { id: 14, passage: PASSAGES_D32.p13_15, q: "What is the main idea of the second paragraph?", opts: ["Himachal is famous for its snow.", "Himachal is a travelers' paradise.", "Himachal is a land of gods, goddesses, and saints.", "Himachal has spectacular and beautiful landscape."], ans: 3 },
+      { id: 15, passage: PASSAGES_D32.p13_15, q: "The text generally talks about ....", opts: ["the photos during the traveling", "the writer's traveling experiences", "the hotel where the writer stayed", "the best destination for traveling"], ans: 1 },
+      { id: 16, passage: PASSAGES_D32.p16_18, q: "From the text we know that the last thing to do to stop nose bleeding is ....", opts: ["see a doctor for professional help", "change the cotton pad in the nostril", "lay down on the floor to stop bleeding", "keep on squeezing the bleeding nostril"], ans: 0 },
+      { id: 17, passage: PASSAGES_D32.p16_18, q: "From the text we are suggested that we should ....", opts: ["not lean backward when have nose bleeding", "call a doctor immediately in a case of nose bleeding", "squeeze your nose until it stops bleeding", "never put a cotton pad in a bleeding nostril"], ans: 0 },
+      { id: 18, passage: PASSAGES_D32.p16_18, q: "\"... until it stops bleeding.\"\nThe underlined word 'it' refers to ....", opts: ["head", "cloth", "nose", "cotton"], ans: 2 },
+      { id: 19, passage: PASSAGES_D32.p19_21, q: "What makes Amed different from other places in Bali?", opts: ["Amed is a place for scuba diving.", "It needs a lot of energy to get there.", "Amed is a calm and peaceful place.", "Amed has many star rated hotels."], ans: 2 },
+      { id: 20, passage: PASSAGES_D32.p19_21, q: "Where can people enjoy beautiful scenery in Amed?", opts: ["From the top of the hill.", "From the top of the factory.", "From the beach of the village.", "From the roads of the village."], ans: 0 },
+      { id: 21, passage: PASSAGES_D32.p19_21, q: "\"... because it is an exhausting trip.\" (paragraph 1)\nThe underlined word 'exhausting' has similar meaning to ....", opts: ["tiring", "exciting", "confusing", "challenging"], ans: 0 },
+      { id: 22, passage: PASSAGES_D32.p22_24, q: "\"It symbolizes the fight...\" (Paragraph 1)\nThe underlined word 'It' refers to ....", opts: ["the opening day", "the construction", "the monument", "the gold foil"], ans: 2 },
+      { id: 23, passage: PASSAGES_D32.p22_24, q: "What is the main idea of paragraph one?", opts: ["The obelisk itself is clad with Italian marble.", "The monument consists of a 117.7 m obelisk.", "The National Monument is a 132 meter tower.", "It symbolizes the fight for Indonesia's independence."], ans: 2 },
+      { id: 24, passage: PASSAGES_D32.p22_24, q: "The text mainly tells us about ....", opts: ["the construction of the National Monument", "the meaning of Lingga and Yoni", "the schedule of the visit", "the National Monument"], ans: 3 },
+      { id: 25, passage: PASSAGES_D32.p25_27, q: "Who searched the plane carefully?", opts: ["The pilot.", "The police.", "The air-hostesses.", "The passengers."], ans: 1 },
+      { id: 26, passage: PASSAGES_D32.p25_27, q: "Why did the plane fly back to the airport?", opts: ["The pilot was afraid of bombs.", "The pilot forgot about something.", "The passengers were frightened.", "Police suspected that there was a bomb on the plane."], ans: 3 },
+      { id: 27, passage: PASSAGES_D32.p25_27, q: "What is the main idea of paragraph three?", opts: ["The writer felt frightened.", "The police searched the plane carefully.", "Somebody said that there was a bomb on the plane.", "There was a very important person on board."], ans: 2 },
+      { id: 28, passage: PASSAGES_D32.p28_30, q: "\"That was the last time he saw Paddy.\"\nThe word 'he' refers to ....", opts: ["Father", "Tom", "Rabbit", "Paddy"], ans: 1 },
+      { id: 29, passage: PASSAGES_D32.p28_30, q: "How did Paddy get lost?", opts: ["He was hungry and searched for food", "He followed motorbike riders away", "He saw a rabbit and ran after it", "He felt bored and took a walk"], ans: 2 },
+      { id: 30, passage: PASSAGES_D32.p28_30, q: "The text generally talks about ....", opts: ["the coming back of the lost dog", "a long journey of the dog", "a holiday experience in Scotland", "the disappearance of a dog"], ans: 0 },
+      { id: 31, passage: PASSAGES_D32.p31_34, q: "What made the donkey jealous of the dog?", opts: ["The halter that he has to wear.", "The beating that he has.", "The farmer's care to the dog.", "The chance to stay inside the house."], ans: 2 },
+      { id: 32, passage: PASSAGES_D32.p31_34, q: "What is the main idea of paragraph 3?", opts: ["The donkey wanted to be loved by its master.", "The way the farmer treated the donkey.", "The things done by the donkey to be loved.", "The dog's habit is liked by the master."], ans: 2 },
+      { id: 33, passage: PASSAGES_D32.p31_34, q: "The best title for the text is ....", opts: ["The farmer and his dog.", "The donkey and the lapdog.", "The farmer and the donkey.", "The dog and its master."], ans: 1 },
+      { id: 34, passage: PASSAGES_D32.p31_34, q: "What can we learn from the text?", opts: ["It is good to share things with others.", "It is not good to help others.", "It is not good to be envious to others.", "It is good to keep your promise."], ans: 2 },
+      { id: 35, passage: PASSAGES_D32.p35_38, q: "What did they feel on their way to find a big city?", opts: ["Happy.", "Glad.", "Sad.", "Tired."], ans: 3 },
+      { id: 36, passage: PASSAGES_D32.p35_38, q: "Why did one of the frogs climb on the other's back?", opts: ["It felt tired.", "It was a hot day.", "It could not see the city.", "It thought it was worthwhile."], ans: 2 },
+      { id: 37, passage: PASSAGES_D32.p35_38, q: "\"... at last they set off to see the city.\" (Paragraph 2)\nThe underlined phrase 'set off' means ....", opts: ["left", "gave up", "decided", "stopped"], ans: 0 },
+      { id: 38, passage: PASSAGES_D32.p35_38, q: "What is the moral value of the text?", opts: ["Never do something useless with your friends.", "Never trust within a single opinion without other evidences.", "We have to accept whatever information we receive.", "We can always ask someone's opinions for anything."], ans: 1 },
+      { id: 39, passage: PASSAGES_D32.p39_42, q: "Which one creates Jellyfish's light?", opts: ["White blood.", "Nervous system.", "Chemical reaction.", "Salt water."], ans: 2 },
+      { id: 40, passage: PASSAGES_D32.p39_42, q: "Based on the text, we know that ....", opts: ["they belong to invertebrate animals", "they have heads like other animals", "their brain helps them find the food", "they cannot live in fresh water"], ans: 0 },
+      { id: 41, passage: PASSAGES_D32.p39_42, q: "What is the text about?", opts: ["Jellyfish.", "Kinds of all fish.", "All invertebrate animals.", "Some kinds of sea animals."], ans: 0 },
+      { id: 42, passage: PASSAGES_D32.p39_42, q: "\"Some jellyfish can glow in darkness by making their own light.\" (paragraph 3)\nThe word \"glow\" in the sentence means ....", opts: ["move", "produce", "appear", "shine"], ans: 3 },
+      { id: 43, passage: PASSAGES_D32.p43_45, q: "Choose the correct word for number (43): \"I recently visited the Cuban Islands ... (43) a two week break with my partner.\"", opts: ["for", "from", "since", "during"], ans: 3 },
+      { id: 44, passage: PASSAGES_D32.p43_45, q: "Choose the correct word for number (44): \"I never ... (44) South America prior to this visit...\"", opts: ["ask", "visits", "visited", "visiting"], ans: 2 },
+      { id: 45, passage: PASSAGES_D32.p43_45, q: "Choose the correct word for number (45): \"...I had heard that the Cuban ... (45) are traditionally extremely polite...\"", opts: ["person", "people", "children", "spectator"], ans: 1 },
+      { id: 46, passage: PASSAGES_D32.p46_48, q: "Choose the correct word for number (46): \"These ... (46) artists have influenced local artisans...\"", opts: ["common", "famous", "beautiful", "unpopular"], ans: 1 },
+      { id: 47, passage: PASSAGES_D32.p46_48, q: "Choose the correct word for number (47): \"Even wood, rattan and bamboo, can be ... (47) into very attractive craft items.\"", opts: ["made", "called", "brought", "bought"], ans: 0 },
+      { id: 48, passage: PASSAGES_D32.p46_48, q: "Choose the correct word for number (48): \"One can find these items ... (48) in several stores along Malioboro street...\"", opts: ["carefully", "readily", "slowly", "easily"], ans: 3 },
+      { id: 49, passage: null, q: "Arrange the following words into a meaningful sentence:\nWomen (1) - village (2) - the (3) - went (4) - to (5) - remote (6) - city (7) - the (8)", opts: ["3 - 6 - 4 - 1 - 2 - 5 - 8 - 7", "3 - 6 - 5 - 2 - 1 - 4 - 8 - 7", "3 - 6 - 2 - 1 - 4 - 5 - 8 - 7", "3 - 6 - 2 - 4 - 1 - 8 - 7 - 5"], ans: 2 },
+      { id: 50, passage: null, q: "Arrange these sentences into a meaningful recount text:\n1. Thirty people died, all of them were British.\n2. There were only four survivors, who managed to get out through a broken window.\n3. There was a terrible accident on the motorway near Gondolfo last night.\n4. Luckily the motorway was quiet and no other vehicle was involved in the crash.\n5. The coach was owned by Gladway Tours London.\n6. And the driver was in hurry.\n7. A coach overturned and caught fire.\n8. The coach left London two hours late.", opts: ["3 - 7 - 1 - 5 - 4 - 2 - 6 - 8", "3 - 7 - 1 - 5 - 2 - 4 - 8 - 6", "3 - 7 - 5 - 2 - 1 - 6 - 8 - 4", "3 - 7 - 5 - 8 - 6 - 4 - 2 - 1"], ans: 1 }
+    ];
+
+    /**
+     * 3. APPLICATION STATE MANAGEMENT
+     */
+    const APP_STATE = {
+      lang: 'id',
+      isAuthenticated: false,
+      examActive: false,
+      isLockedOut: false,
+      student: {
+        name: '',
+        className: '',
+        attendance: '',
+        madrasah: ''
+      },
+      identitySignature: '',
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      flaggedQuestions: {},
+      remainingSeconds: 80 * 60,
+      timerInterval: null
+    };
+
+    // Hidden Credential Verification (admin / bismillah)
+    function verifyAuthCredentials(u, p) {
+      return u.trim() === atob('YWRtaW4=') && p === atob('YmlzbWlsbGFo');
+    }
+
+    function verifySupervisorPass(p) {
+      return p === atob('YmlzbWlsbGFo');
+    }
+
+    /**
+     * 4. SEEDED RANDOMIZER & SHUFFLER (PER STUDENT IDENTITY)
+     */
+    function createSeededRandom(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function() {
+        h += h << 13; h ^= h >>> 7;
+        h += h << 3;  h ^= h >>> 17;
+        h += h << 5;
+        return (h >>> 0) / 4294967296;
+      };
+    }
+
+    function buildRandomizedExamForIdentity(identityKey) {
+      const rng = createSeededRandom(identityKey + '_' + Date.now());
+      const cloned = RAW_QUESTIONS_D32.map((item) => {
+        const optionObjects = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+
+        // Fisher-Yates shuffle options
+        for (let i = optionObjects.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [optionObjects[i], optionObjects[j]] = [optionObjects[j], optionObjects[i]];
+        }
+
+        const newCorrectIndex = optionObjects.findIndex(o => o.isCorrect);
+        return {
+          originalId: item.id,
+          passage: item.passage,
+          q: item.q,
+          opts: optionObjects.map(o => o.text),
+          ans: newCorrectIndex
+        };
+      });
+
+      // Fisher-Yates shuffle question order
+      for (let i = cloned.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+      }
+
+      return cloned;
+    }
+
+    /**
+     * 5. TOAST NOTIFICATION HELPER
+     */
+    function showToast(message, type = 'warning') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'danger'
+        ? 'bg-red-950/95 border-red-500 text-red-200'
+        : type === 'success'
+        ? 'bg-espresso-950/95 border-gold-400 text-gold-200'
+        : 'bg-amber-950/95 border-gold-400 text-gold-200';
+
+      toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold backdrop-blur-md transition-all duration-300 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * 6. THEME & LANGUAGE TOGGLES
+     */
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleLanguage() {
+      APP_STATE.lang = APP_STATE.lang === 'id' ? 'en' : 'id';
+      document.getElementById('lang-badge').textContent = APP_STATE.lang.toUpperCase();
+      applyTranslations();
+      if (APP_STATE.examActive) {
+        renderCurrentQuestion();
+      }
+    }
+
+    function applyTranslations() {
+      const dict = I18N[APP_STATE.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    function toggleInputMask(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    /**
+     * 7. AUTHENTICATION FLOW
+     */
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('login-username').value;
+      const passVal = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+
+      if (verifyAuthCredentials(userVal, passVal)) {
+        APP_STATE.isAuthenticated = true;
+        errBox.classList.add('hidden');
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+
+        switchView('view-identity');
+        document.getElementById('top-lockout-btn').classList.remove('hidden');
+        document.getElementById('top-lockout-btn').classList.add('flex');
+        showToast(
+          APP_STATE.lang === 'id'
+            ? 'Otorisasi berhasil. Silakan isi identitas murid.'
+            : 'Authorization granted. Please enter student identity.',
+          'success'
+        );
+      } else {
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function switchView(viewId) {
+      ['view-login', 'view-identity', 'view-exam', 'view-result'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          if (id === 'view-exam') el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    }
+
+    /**
+     * 8. IDENTITY CHANGE DETECTION -> AUTO RESET & AUTO RANDOMIZE
+     */
+    function onIdentityFieldChange() {
+      const name = document.getElementById('student-name').value.trim();
+      const cls = document.getElementById('student-class').value.trim();
+      const att = document.getElementById('student-attendance').value.trim();
+      const mad = document.getElementById('student-madrasah').value.trim();
+
+      const newSig = `${name}|${cls}|${att}|${mad}`;
+      if (APP_STATE.identitySignature && APP_STATE.identitySignature !== newSig) {
+        resetExamProgressState();
+      }
+      APP_STATE.identitySignature = newSig;
+    }
+
+    function resetExamProgressState() {
+      if (APP_STATE.timerInterval) {
+        clearInterval(APP_STATE.timerInterval);
+        APP_STATE.timerInterval = null;
+      }
+      APP_STATE.examActive = false;
+      APP_STATE.currentIndex = 0;
+      APP_STATE.userAnswers = {};
+      APP_STATE.flaggedQuestions = {};
+      APP_STATE.remainingSeconds = 80 * 60;
+      updateTimerDisplay();
+    }
+
+    function startExamSession(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const className = document.getElementById('student-class').value.trim();
+      const attendance = document.getElementById('student-attendance').value.trim();
+      const madrasah = document.getElementById('student-madrasah').value.trim();
+
+      if (!name || !className || !attendance || !madrasah) return;
+
+      resetExamProgressState();
+
+      APP_STATE.student = { name, className, attendance, madrasah };
+      APP_STATE.identitySignature = `${name}|${className}|${attendance}|${madrasah}`;
+      APP_STATE.questions = buildRandomizedExamForIdentity(APP_STATE.identitySignature);
+      APP_STATE.examActive = true;
+      APP_STATE.isLockedOut = false;
+
+      document.getElementById('disp-name').textContent = name;
+      document.getElementById('disp-class').textContent = className;
+      document.getElementById('disp-attendance').textContent = attendance;
+      document.getElementById('disp-madrasah').textContent = madrasah;
+
+      switchView('view-exam');
+      document.getElementById('sidebar-toggle-btn').classList.remove('hidden');
+      document.getElementById('navbar-timer-box').classList.remove('hidden');
+      document.getElementById('navbar-timer-box').classList.add('flex');
+
+      renderNavigationGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+
+      showToast(
+        APP_STATE.lang === 'id'
+          ? `Sesi dimulai untuk ${name}. Soal & opsi diacak otomatis.`
+          : `Session started for ${name}. Questions & options randomized.`,
+        'success'
+      );
+    }
+
+    function editIdentityWarning() {
+      resetExamProgressState();
+      document.getElementById('navbar-timer-box').classList.add('hidden');
+      document.getElementById('navbar-timer-box').classList.remove('flex');
+      document.getElementById('sidebar-toggle-btn').classList.add('hidden');
+      switchView('view-identity');
+      showToast(
+        APP_STATE.lang === 'id'
+          ? 'Sesi direset otomatis. Silakan perbarui identitas murid.'
+          : 'Session automatically reset. Please update student identity.',
+        'warning'
+      );
+    }
+
+    /**
+     * 9. REAL-TIME 80-MINUTE COUNTDOWN TIMER
+     */
+    function startCountdownTimer() {
+      updateTimerDisplay();
+      APP_STATE.timerInterval = setInterval(() => {
+        if (!APP_STATE.examActive || APP_STATE.isLockedOut) return;
+
+        APP_STATE.remainingSeconds--;
+        updateTimerDisplay();
+
+        if (APP_STATE.remainingSeconds <= 0) {
+          clearInterval(APP_STATE.timerInterval);
+          APP_STATE.timerInterval = null;
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, APP_STATE.remainingSeconds) / 60);
+      const secs = Math.max(0, APP_STATE.remainingSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const displayEl = document.getElementById('timer-display');
+      displayEl.textContent = formatted;
+
+      if (APP_STATE.remainingSeconds <= 300) {
+        displayEl.classList.remove('text-gold-400');
+        displayEl.classList.add('text-red-400', 'animate-pulse');
+      } else {
+        displayEl.classList.add('text-gold-400');
+        displayEl.classList.remove('text-red-400', 'animate-pulse');
+      }
+    }
+
+    /**
+     * 10. QUESTION RENDERING & NAVIGATION GRID
+     */
+    function toggleSidebar() {
+      document.getElementById('dashboard-sidebar').classList.toggle('hidden');
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+
+      let answeredCount = 0;
+      let flaggedCount = 0;
+
+      APP_STATE.questions.forEach((_, idx) => {
+        const isAnswered = APP_STATE.userAnswers[idx] !== undefined;
+        const isFlagged = !!APP_STATE.flaggedQuestions[idx];
+        const isCurrent = idx === APP_STATE.currentIndex;
+
+        if (isAnswered) answeredCount++;
+        if (isFlagged) flaggedCount++;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          APP_STATE.currentIndex = idx;
+          renderCurrentQuestion();
+          renderNavigationGrid();
+        };
+
+        let baseStyle = 'h-9 rounded-xl font-mono font-bold text-xs transition flex items-center justify-center cursor-pointer border ';
+        if (isCurrent) {
+          baseStyle += 'ring-2 ring-gold-400 scale-105 ';
+        }
+
+        if (isFlagged) {
+          baseStyle += 'bg-gold-400 text-espresso-950 border-gold-500 shadow-sm';
+        } else if (isAnswered) {
+          baseStyle += 'bg-espresso-800 dark:bg-espresso-700 text-gold-200 border-gold-500/40 shadow-sm';
+        } else {
+          baseStyle += 'bg-white dark:bg-[#1B100B] text-espresso-800 dark:text-espresso-300 border-espresso-300 dark:border-espresso-800 hover:border-gold-400';
+        }
+
+        btn.className = baseStyle;
+        grid.appendChild(btn);
+      });
+
+      const total = APP_STATE.questions.length;
+      document.getElementById('answered-counter').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-side-answered').textContent = answeredCount;
+      document.getElementById('stat-side-flagged').textContent = flaggedCount;
+      document.getElementById('stat-side-empty').textContent = total - answeredCount;
+    }
+
+    function renderCurrentQuestion() {
+      const qObj = APP_STATE.questions[APP_STATE.currentIndex];
+      if (!qObj) return;
+
+      const qNum = APP_STATE.currentIndex + 1;
+      document.getElementById('current-q-badge').textContent =
+        APP_STATE.lang === 'id' ? `SOAL NO. ${qNum}` : `QUESTION #${qNum}`;
+
+      // Reading passage & adaptive layout
+      const wrapper = document.getElementById('question-layout-wrapper');
+      const passageBox = document.getElementById('passage-container');
+      const passageContent = document.getElementById('passage-content');
+
+      if (qObj.passage) {
+        passageBox.classList.remove('hidden');
+        passageContent.textContent = qObj.passage;
+        wrapper.classList.add('xl:grid-cols-2');
+      } else {
+        passageBox.classList.add('hidden');
+        passageContent.textContent = '';
+        wrapper.classList.remove('xl:grid-cols-2');
+      }
+
+      // Stem
+      document.getElementById('question-stem').textContent = qObj.q;
+
+      // Flag button state
+      const isFlagged = !!APP_STATE.flaggedQuestions[APP_STATE.currentIndex];
+      const flagText = document.getElementById('flag-btn-text');
+      flagText.textContent = isFlagged
+        ? I18N[APP_STATE.lang].btnFlaggedActive
+        : I18N[APP_STATE.lang].btnFlag;
+
+      // Options
+      const optsContainer = document.getElementById('options-container');
+      optsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedIdx = APP_STATE.userAnswers[APP_STATE.currentIndex];
+
+      qObj.opts.forEach((optText, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectAnswerOption(optIdx);
+
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? 'bg-gradient-to-r from-gold-500/20 to-espresso-800/20 border-gold-400 text-espresso-950 dark:text-white shadow-md'
+            : 'bg-espresso-50/90 dark:bg-[#1B100B]/90 border-espresso-200 dark:border-espresso-800 hover:border-gold-500/60 text-espresso-900 dark:text-espresso-100'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-mono font-extrabold text-xs ${
+            isSelected
+              ? 'bg-gradient-to-br from-gold-400 to-gold-600 text-espresso-950'
+              : 'bg-espresso-200 dark:bg-espresso-900 text-espresso-800 dark:text-gold-300'
+          }">${letters[optIdx]}</span>
+          <span class="text-sm sm:text-[15px] font-medium pt-1 leading-snug">${optText}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      // Prev / Next button states
+      document.getElementById('prev-btn').disabled = APP_STATE.currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      if (APP_STATE.currentIndex === APP_STATE.questions.length - 1) {
+        nextBtn.querySelector('span').textContent = APP_STATE.lang === 'id' ? 'Selesai Ujian' : 'Submit Exam';
+        nextBtn.onclick = openSubmitModal;
+      } else {
+        nextBtn.querySelector('span').textContent = I18N[APP_STATE.lang].btnNext;
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+    }
+
+    function selectAnswerOption(optIdx) {
+      if (!APP_STATE.examActive || APP_STATE.isLockedOut) return;
+      APP_STATE.userAnswers[APP_STATE.currentIndex] = optIdx;
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function toggleFlagCurrent() {
+      if (!APP_STATE.examActive || APP_STATE.isLockedOut) return;
+      const idx = APP_STATE.currentIndex;
+      if (APP_STATE.flaggedQuestions[idx]) {
+        delete APP_STATE.flaggedQuestions[idx];
+      } else {
+        APP_STATE.flaggedQuestions[idx] = true;
+      }
+      renderCurrentQuestion();
+      renderNavigationGrid();
+    }
+
+    function navigateQuestion(delta) {
+      const next = APP_STATE.currentIndex + delta;
+      if (next >= 0 && next < APP_STATE.questions.length) {
+        APP_STATE.currentIndex = next;
+        renderCurrentQuestion();
+        renderNavigationGrid();
+      }
+    }
+
+    /**
+     * 11. ANTI-CHEAT & AUTOMATIC LOCKOUT SYSTEM
+     */
+    function triggerSecurityLockout(reasonId, reasonEn) {
+      if (!APP_STATE.examActive || APP_STATE.isLockedOut) return;
+
+      APP_STATE.isLockedOut = true;
+      const overlay = document.getElementById('lockout-overlay');
+      const reasonEl = document.getElementById('lockout-reason-text');
+      const timeEl = document.getElementById('lockout-timestamp');
+      const studentEl = document.getElementById('lockout-student-info');
+
+      reasonEl.textContent = APP_STATE.lang === 'id' ? reasonId : reasonEn;
+      timeEl.textContent = new Date().toLocaleString();
+      studentEl.textContent = APP_STATE.student.name
+        ? `${APP_STATE.student.name} (${APP_STATE.student.className})`
+        : 'Unregistered Session';
+
+      overlay.classList.remove('hidden');
+    }
+
+    function triggerManualLockout() {
+      if (!APP_STATE.isAuthenticated) return;
+      APP_STATE.isLockedOut = true;
+      const overlay = document.getElementById('lockout-overlay');
+      const reasonEl = document.getElementById('lockout-reason-text');
+      const timeEl = document.getElementById('lockout-timestamp');
+      const studentEl = document.getElementById('lockout-student-info');
+
+      reasonEl.textContent = APP_STATE.lang === 'id'
+        ? 'Aplikasi dikunci secara manual melalui menu Lock Out.'
+        : 'Application locked manually via Lock Out menu.';
+      timeEl.textContent = new Date().toLocaleString();
+      studentEl.textContent = APP_STATE.student.name
+        ? `${APP_STATE.student.name} (${APP_STATE.student.className})`
+        : 'Admin / Standby Mode';
+
+      overlay.classList.remove('hidden');
+    }
+
+    function attemptAdminUnlock() {
+      const pass = document.getElementById('unlock-password-input').value;
+      if (verifySupervisorPass(pass)) {
+        APP_STATE.isLockedOut = false;
+        document.getElementById('unlock-password-input').value = '';
+        document.getElementById('lockout-overlay').classList.add('hidden');
+        showToast(
+          APP_STATE.lang === 'id' ? 'Kunci sesi dibuka oleh pengawas.' : 'Session unlocked by supervisor.',
+          'success'
+        );
+      } else {
+        showToast(
+          APP_STATE.lang === 'id' ? 'Password pengawas salah!' : 'Invalid supervisor password!',
+          'danger'
+        );
+      }
+    }
+
+    function resetToIdentityFromLock() {
+      APP_STATE.isLockedOut = false;
+      document.getElementById('unlock-password-input').value = '';
+      document.getElementById('lockout-overlay').classList.add('hidden');
+      editIdentityWarning();
+    }
+
+    // Detect Tab Switch, Minimizing, or Device Screen Lock
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && APP_STATE.examActive && !APP_STATE.isLockedOut) {
+        triggerSecurityLockout(
+          'Pelanggaran Keamanan: Terdeteksi perpindahan tab browser atau layar perangkat terkunci saat ujian berlangsung!',
+          'Security Violation: Browser tab switch or device screen lock detected during active exam!'
+        );
+      }
+    });
+
+    // Detect Switching to Another Window / Search Engine / App
+    window.addEventListener('blur', () => {
+      if (APP_STATE.examActive && !APP_STATE.isLockedOut) {
+        triggerSecurityLockout(
+          'Pelanggaran Keamanan: Fokus jendela ujian terputus (membuka aplikasi lain / search engine)!',
+          'Security Violation: Exam window lost focus (switched to another window or search engine)!'
+        );
+      }
+    });
+
+    // Block Copy, Cut, Paste, Context Menu, and DevTools Shortcuts
+    ['copy', 'cut', 'paste', 'contextmenu'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        e.preventDefault();
+        if (APP_STATE.examActive) {
+          showToast(
+            APP_STATE.lang === 'id'
+              ? 'Fitur Copy / Paste / Klik Kanan dikunci demi keamanan ujian!'
+              : 'Copy / Paste / Right-Click is disabled for exam security!',
+            'danger'
+          );
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'a', 'p'].includes(e.key.toLowerCase())) {
+        if (APP_STATE.examActive || ['c', 'v', 'x', 'u', 's'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+          showToast(
+            APP_STATE.lang === 'id' ? 'Pintasan keyboard dinonaktifkan!' : 'Keyboard shortcut disabled!',
+            'danger'
+          );
+        }
+      }
+      if (e.key === 'F12' || e.key === 'PrintScreen') {
+        e.preventDefault();
+      }
+    });
+
+    /**
+     * 12. SUBMIT EXAM, SCORING & CERTIFICATE GENERATION (MIN SCORE 80)
+     */
+    function openSubmitModal() {
+      const answered = Object.keys(APP_STATE.userAnswers).length;
+      const total = APP_STATE.questions.length;
+      const msg = APP_STATE.lang === 'id'
+        ? `Anda telah menjawab ${answered} dari ${total} soal. Apakah Anda yakin ingin mengakhiri ujian sekarang?`
+        : `You have answered ${answered} out of ${total} questions. Are you sure you want to submit now?`;
+      document.getElementById('submit-summary-text').textContent = msg;
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function finishExam(isAutoTimeout) {
+      closeSubmitModal();
+      if (APP_STATE.timerInterval) {
+        clearInterval(APP_STATE.timerInterval);
+        APP_STATE.timerInterval = null;
+      }
+
+      APP_STATE.examActive = false;
+      document.getElementById('navbar-timer-box').classList.add('hidden');
+      document.getElementById('navbar-timer-box').classList.remove('flex');
+      document.getElementById('sidebar-toggle-btn').classList.add('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let empty = 0;
+
+      APP_STATE.questions.forEach((qObj, idx) => {
+        const userAns = APP_STATE.userAnswers[idx];
+        if (userAns === undefined) {
+          empty++;
+        } else if (userAns === qObj.ans) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = APP_STATE.questions.length;
+      const finalScore = Math.round((correct / total) * 100);
+      const passed = finalScore >= 80;
+
+      document.getElementById('final-score-value').textContent = finalScore;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-empty').textContent = empty;
+
+      document.getElementById('result-student-summary').textContent =
+        `${APP_STATE.student.name} • Kelas ${APP_STATE.student.className} • Presensi ${APP_STATE.student.attendance} • ${APP_STATE.student.madrasah}`;
+
+      const statusBadge = document.getElementById('result-status-badge');
+      if (passed) {
+        statusBadge.textContent = APP_STATE.lang === 'id' ? 'LULUS • MEMENUHI SYARAT SERTIFIKAT' : 'PASSED • CERTIFICATE AWARDED';
+        statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40';
+      } else {
+        statusBadge.textContent = APP_STATE.lang === 'id' ? 'BELUM MENCAPAI SKOR MINIMAL (80)' : 'BELOW MINIMUM PASSING SCORE (80)';
+        statusBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 bg-gold-500/20 text-gold-700 dark:text-gold-300 border border-gold-500/40';
+      }
+
+      // Certificate Logic (Minimum Score 80)
+      const certBox = document.getElementById('certificate-printable');
+      const notEligibleBox = document.getElementById('not-eligible-box');
+      const printBtn = document.getElementById('print-cert-btn');
+
+      if (passed) {
+        certBox.classList.remove('hidden');
+        notEligibleBox.classList.add('hidden');
+        printBtn.classList.remove('hidden');
+        printBtn.classList.add('inline-flex');
+
+        document.getElementById('cert-student-name').textContent = APP_STATE.student.name.toUpperCase();
+        document.getElementById('cert-student-class').textContent = APP_STATE.student.className;
+        document.getElementById('cert-student-attendance').textContent = APP_STATE.student.attendance;
+        document.getElementById('cert-student-madrasah').textContent = APP_STATE.student.madrasah;
+        document.getElementById('cert-score').textContent = `${finalScore} / 100`;
+
+        let predicate = 'MEMUASKAN (GOOD)';
+        if (finalScore >= 95) predicate = 'ISTIMEWA (SUMMA CUM LAUDE)';
+        else if (finalScore >= 88) predicate = 'SANGAT MEMUASKAN (EXCELLENT)';
+        document.getElementById('cert-predicate').textContent = predicate;
+
+        const randomSerial = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('cert-id').textContent = `ABL-D32-${new Date().getFullYear()}-${randomSerial}`;
+        document.getElementById('cert-date').textContent = new Date().toLocaleDateString(
+          APP_STATE.lang === 'id' ? 'id-ID' : 'en-US',
+          { day: 'numeric', month: 'long', year: 'numeric' }
+        );
+      } else {
+        certBox.classList.add('hidden');
+        notEligibleBox.classList.remove('hidden');
+        printBtn.classList.add('hidden');
+        printBtn.classList.remove('inline-flex');
+      }
+
+      switchView('view-result');
+
+      if (isAutoTimeout) {
+        showToast(
+          APP_STATE.lang === 'id'
+            ? 'Waktu 80 menit telah habis! Ujian dihentikan otomatis.'
+            : '80-minute time limit expired! Exam stopped automatically.',
+          'warning'
+        );
+      }
+    }
+
+    function resetForNewStudent() {
+      resetExamProgressState();
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-class').value = '';
+      document.getElementById('student-attendance').value = '';
+      document.getElementById('student-madrasah').value = '';
+      APP_STATE.identitySignature = '';
+      switchView('view-identity');
+    }
+
+    // Initialize translations & Lucide icons on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
